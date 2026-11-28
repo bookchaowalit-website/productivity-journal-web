@@ -9,8 +9,8 @@ Last reviewed: 2026-11-28 · commit `42588bb`
 ```mermaid
 flowchart TD
   EDIT["Owner edits content/journal/*.mdx in Git"] --> CI["GitHub Actions CI on push/PR (no deploy)"]
-  EDIT -.-> CLI["Owner deploys with Vercel CLI; push to main alone may not deploy [ต้องยืนยัน]"]
-  CLI --> BUILD["Next.js build on Vercel"]
+  EDIT -.->|"push to main"| GIT["Vercel Git link deploys main (verified 2026-11-28), not gated by CI"]
+  GIT --> BUILD["Next.js build on Vercel"]
   BUILD --> STATIC["entry pages prerendered via generateStaticParams"]
   V["Visitor"] --> HOME["/ : newest entry card + up to 5 more (slice 1..6, newest not repeated), mood register"]
   V --> ARCH["/journal?mood=: archive newest first"]
@@ -38,7 +38,7 @@ Sources: `content/journal/*.mdx`, `lib/mdx.ts`, `lib/journal.ts`, `lib/markdown.
 
 - ไม่มีที่เก็บข้อมูลและไม่มีการเขียน: เนื้อหาเปลี่ยนได้เฉพาะการแก้ไฟล์ใน Git (ข้อมูลไม่ถูกส่งออก ยกเว้นรายงานข้อผิดพลาดไป Sentry ตามที่ scrub อนุญาต)
 - `/more-projects` ตอบ 308 ไป `https://bookchaowalit.com/` (`next.config.ts`)
-- การ deploy: Vercel CLI ตาม `PRODUCT.md`; push ไป `main` ไม่ deploy ถ้า Git ยังผูก repo เก่า [ต้องยืนยัน]
+- การ deploy: Vercel Git link ของโปรเจกต์ `bookchaowalit-journal-frontend` ชี้ repo นี้ branch production `main` (ตรวจผ่าน Vercel API 2026-11-28) push ไป `main` จึง deploy (ไม่ผ่าน CI gate); production = `42588bb` ส่วน main HEAD `b0bf699` ล้ำหน้าเฉพาะ commit ใน `docs/`
 
 ## To-Be (ไม่มีแหล่งที่เขียนไว้)
 
@@ -48,5 +48,5 @@ Sources: `content/journal/*.mdx`, `lib/mdx.ts`, `lib/journal.ts`, `lib/markdown.
 
 | ID | As-Is → To-Be | Status | Owner | Evidence |
 |---|---|---|---|---|
-| G1 | Vercel Git ผูกกับ repo เก่า ผลิตจริงถูก deploy ด้วย CLI เท่านั้น (push main ไม่ deploy) → Vercel Git ผูกกับ repo นี้ เพื่อให้ push main = deploy | decide | owner | `PRODUCT.md` §Live URL and deploy state (owner action D9) [ต้องยืนยัน: สถานะวันนี้ต้องเช็กใน Vercel] |
+| G1 | Vercel Git ผูกกับ repo เก่า ผลิตจริงถูก deploy ด้วย CLI เท่านั้น (push main ไม่ deploy) → Vercel Git ผูกกับ repo นี้ เพื่อให้ push main = deploy | done | owner | `PRODUCT.md` §Live URL and deploy state (owner action D9); Vercel API 2026-11-28: project `bookchaowalit-journal-frontend` Git link → `bookchaowalit-website/productivity-journal-web`, production branch `main` |
 | G2 | ไม่มี To-Be ของกระบวนการเขียนไว้ → owner กำหนดเป้าหมาย (ฟีเจอร์/ขอบเขตถัดไป) หรือยืนยันว่า As-Is คือเป้าหมายสุดท้าย | decide | owner | ไม่มีใน `PRODUCT.md` / `README.md` / `specs/` |
