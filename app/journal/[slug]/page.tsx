@@ -1,15 +1,34 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Pill } from "@/components/app-shell";
 import { label, moodTone } from "@/components/mood";
 import { PageFrame } from "@/components/page-frame";
-import { formatDate } from "@/lib/journal";
+import { excerpt, formatDate } from "@/lib/journal";
 import { renderMarkdown } from "@/lib/markdown";
 import { getEntryBySlug, getJournalEntries } from "@/lib/mdx";
+import { SITE_URL } from "@/lib/site";
+import { socialCard } from "../../../lib/social-card";
 
 const LONG_DATE: Intl.DateTimeFormatOptions = { weekday: "long", month: "long", day: "numeric", year: "numeric" };
 
 export async function generateStaticParams() {
   return (await getJournalEntries()).map((entry) => ({ slug: entry.slug }));
+}
+
+/** Each entry shares as itself: its own title, opening lines and URL, with the site card image. */
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const entry = await getEntryBySlug(slug);
+  if (!entry) return {};
+  const title = `${entry.title} | Journal`;
+  const description = excerpt(entry.content, 160) || undefined;
+  const card = socialCard(SITE_URL);
+  return {
+    title,
+    description,
+    openGraph: { type: "article", url: `/journal/${slug}`, title, description, publishedTime: entry.date, ...card.openGraph },
+    twitter: card.twitter,
+  };
 }
 
 export default async function JournalEntryPage({ params }: { params: Promise<{ slug: string }> }) {

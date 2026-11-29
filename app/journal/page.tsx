@@ -1,11 +1,26 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Pill } from "@/components/app-shell";
 import { label, moodTone } from "@/components/mood";
 import { PageFrame } from "@/components/page-frame";
 import { excerpt, filterEntries, formatDate, matchMood, uniqueMoods } from "@/lib/journal";
 import { getJournalEntries } from "@/lib/mdx";
+import { SITE_URL } from "@/lib/site";
+import { socialCard } from "../../lib/social-card";
 
 const SHORT_DATE: Intl.DateTimeFormatOptions = { weekday: "short", month: "short", day: "numeric", year: "numeric" };
+
+const TITLE = "All entries | Journal";
+const DESCRIPTION = "Every journal entry, newest first, with a mood filter.";
+const CARD = socialCard(SITE_URL);
+
+// a page openGraph replaces the root one, so it carries its own url and the card image
+export const metadata: Metadata = {
+  title: TITLE,
+  description: DESCRIPTION,
+  openGraph: { type: "website", url: "/journal", title: TITLE, description: DESCRIPTION, ...CARD.openGraph },
+  twitter: CARD.twitter,
+};
 
 export default async function JournalPage({ searchParams }: { searchParams: Promise<{ mood?: string | string[] }> }) {
   const { mood: moodParam } = await searchParams;
