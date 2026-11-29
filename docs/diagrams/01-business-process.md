@@ -9,7 +9,7 @@ Last reviewed: 2026-11-28 · commit `42588bb`
 ```mermaid
 flowchart TD
   EDIT["Owner edits content/journal/*.mdx in Git"] --> CI["GitHub Actions CI on push/PR (no deploy)"]
-  EDIT -.->|"push to main"| GIT["Vercel Git link deploys main (verified 2026-11-28), not gated by CI"]
+  EDIT -.->|"push to main"| GIT["Vercel Git link builds main, production updates when the build succeeds (verified 2026-11-28), not gated by CI"]
   GIT --> BUILD["Next.js build on Vercel"]
   BUILD --> STATIC["entry pages prerendered via generateStaticParams"]
   V["Visitor"] --> HOME["/ : newest entry card + up to 5 more (slice 1..6, newest not repeated), mood register"]
