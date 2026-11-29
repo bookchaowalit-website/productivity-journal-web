@@ -4,7 +4,7 @@ A read-only field-notes site over five authored sample journal entries (MDX file
 with the latest note and a mood register, an archive with a mood filter, and one page per entry rendered from
 markdown.
 
-Live: https://journal.bookchaowalit.com (deployed by Vercel CLI; it lags `main`, see `PRODUCT.md`).
+Live: https://journal.bookchaowalit.com (deployed by Vercel Git on push to `main`, see `PRODUCT.md`).
 
 ## What it does not do
 

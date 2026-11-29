@@ -37,13 +37,7 @@ A portfolio visitor who wants to see a calm, editorial reading surface for dated
 ## Live URL and deploy state
 
 - Live: https://journal.bookchaowalit.com (HTTP 200 on 2026-10-23).
-- The Vercel project `bookchaowalit-journal-frontend` is deployed only by CLI. The last production deploy is the CVE
-  patch (2026-10-23 05:12 UTC, CLI, commit e2180ac). Its Git link names the old repository
-  (`bookchaowalit/bookchaowalit-journal-frontend`), so a push to `main` does not deploy. The L2 commits stay
-  undeployed until the owner reconnects Vercel Git to `bookchaowalit-website/productivity-journal-web` (owner action
-  D9). Until then the live site still shows raw markdown on entry pages (list markers as text, bold marks dropped),
-  answers 200 "Entry not found" for unknown slugs, has a mood filter that does nothing, and serves the template MCP
-  route (id 0, `result: null` for an unknown slug).
+- The Vercel project `bookchaowalit-journal-frontend` is Git-linked to this repository, production branch `main`: a push to `main` starts a production deploy. Verified 2026-11-28 via the Vercel API: production was at commit `42588bb` (deployed via Vercel Git). CI and the Vercel deploy run separately.
 - `NEXT_PUBLIC_SENTRY_DSN` is set on the Vercel project (Sentry project `productivity-journal-web`, org
   `personal-yu0`); it takes effect with the next deploy.
 
